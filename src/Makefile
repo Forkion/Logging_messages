@@ -9,10 +9,16 @@ TARGET = $(BUILD)LoggingMessages
 all: $(TARGET)
 
 $(TARGET): $(CPP) | $(BUILD)
-	$(GPP) $(FLAGS) $^ -o $@ && ./$(TARGET) & rm -rf $(OBJ)  // Для теста, переделать
+	$(GPP) $(FLAGS) $^ -o $@
+	rm -rf $(OBJ)
+	./$(TARGET)
 
 $(BUILD):
 	mkdir -p $@
+
+dvi:
+	doxygen Doxyfile
+	@echo "Documentation generated"
 
 clean:
 	rm -rf $(BUILD)
