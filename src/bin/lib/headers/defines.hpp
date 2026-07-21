@@ -4,7 +4,7 @@
 enum importance{
 	low=1,
 	medium,
-	hight
+	high
 };
 
 #endif  // DEFINES_LOGGING_MESSEGES

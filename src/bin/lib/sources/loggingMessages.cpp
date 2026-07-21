@@ -13,24 +13,35 @@
 // 4 После инициализации должна быть возможность менять уровень важности сообщений по умолчанию.
 
 
-	LoggingMessages::LoggingMessages(const std::string& newName, const importance& newImp = low) : data(), name(newName), default_imp(newImp) {}
-
-
-
-	void LoggingMessages::set_importance(const importance& newImp) {
-		default_imp = newImp;
+	LoggingMessages::LoggingMessages(const std::string& new_name, const importance& new_imp) : data(), name(new_name), default_imp(new_imp) {
+		if(new_name.empty())
+			throw std::invalid_argument("Can't create LoggingMessages: string is empty");
 	}
 
 
 
-	void LoggingMessages::push_back(const std::string& newTest, std::optional<importance> newImp = std::nullopt) {
-		importance imp = newImp.value_or(default_imp);
+	void LoggingMessages::set_importance(const importance& new_imp) noexcept{
+		default_imp = new_imp;
+	}
+
+
+
+	void LoggingMessages::push_back(const std::string& new_text, std::optional<importance> new_imp) {
+		if(new_text.empty())
+			return;
+
+		importance imp = new_imp.value_or(default_imp);
 
 		if(imp >= default_imp)
-			data.emplace_back(newTest, imp);
+			data.emplace_back(new_text, imp);
 	}
 
-	void LoggingMessages::push_back(const message& newMes) {
-		if(newMes.getImp() >= default_imp)
-			data.emplace_back(newMes);
+	void LoggingMessages::push_back(const message& new_mes) {
+		if(new_mes.getImp() >= default_imp)
+			data.push_back(new_mes);
+	}
+
+	void LoggingMessages::push_back(message&& new_mes) {
+		if(new_mes.getImp() >= default_imp)
+			data.push_back(std::move(new_mes));
 	}
