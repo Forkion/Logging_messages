@@ -101,18 +101,6 @@ docker rmi loggingmessages:latest
 
 ```
 
-### Сборка через AppImage-приложение
-
-```bash
-
-#Дать права на выполнение
-chmod +x LoggingMessages.AppImage
-
-#Запустить приложение
-./LoggingMessages.AppImage
-
-```
-
 ### Структура проекта
 
 ```

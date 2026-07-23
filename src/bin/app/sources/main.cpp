@@ -123,12 +123,12 @@ void input_option(int& option) {
   string input;
   getline(cin, input);
 
-	if (!input.empty()) {
-	stringstream ss(input);
-		if (!(ss >> option)) {
-			option = 0;
-		}
-	}
+  if (!input.empty()) {
+    stringstream ss(input);
+    if (!(ss >> option)) {
+      option = 0;
+    }
+  }
 }
 
 void check_message(loggingMessages& mes) {

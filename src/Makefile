@@ -22,19 +22,24 @@ OBJ_PATSUBST = $(OBJ_PATH)%.o
 LIB_OBJ = $(patsubst $(LIB_PATSUBST), $(OBJ_PATSUBST), $(LIB_CPP))
 
 
-all: $(LIB_SO) $(TARGET) start
+all: lib install start
 
 $(BUILD):
 	@mkdir -p $@
 
+lib: $(LIB_SO)
+
 $(LIB_SO): $(LIB_OBJ) | $(BUILD)
 	$(GPP) -shared $^ -o $@
+
+install: $(TARGET)
 
 $(TARGET): $(APP_CPP) $(LIB_SO) | $(BUILD)
 	$(GPP) $(GPP_FLAGS) $^ -o $@ -L$(BUILD) -l:lib.so -Wl,-rpath=$(BUILD) -lpthread
 
 $(OBJ_PATH):
 	@mkdir -p $@
+
 
 $(LIB_OBJ): $(OBJ_PATSUBST): $(LIB_PATSUBST) | $(OBJ_PATH)
 	$(GPP) $(GPP_FLAGS) -c $< -o $@
