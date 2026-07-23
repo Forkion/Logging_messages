@@ -101,30 +101,46 @@ docker rmi loggingmessages:latest
 
 ```
 
+### Сборка через AppImage-приложение
+
+```bash
+
+#Дать права на выполнение
+chmod +x LoggingMessages.AppImage
+
+#Запустить приложение
+./LoggingMessages.AppImage
+
+```
+
 ### Структура проекта
 
 ```
-bin/
-├── app/
-│   ├── headers/
-│   │   └── main.hpp            # Заголовки приложения
-│   └── sources/
-│       └── main.cpp            # Консольное приложение
-├── lib/
-│   ├── headers/
-│   │   ├── defines.hpp         # Определения уровней важности
-│   │   ├── message.hpp         # Класс сообщения
-│   │   └── loggingMessages.hpp # Класс журнала
-│   └── sources/
-│       ├── message.cpp         # Реализация класса сообщения
-│       └── loggingMessages.cpp # Реализация класса журнала
-├── tests/
-│   ├── headers/
-│   │   └── main_tests.hpp     # Заголовки тестов
-│   └── sources/
-│       ├── message_tests.cpp  # Тесты класса сообщения
-│       └── loggingMessages_tests.cpp # Тесты класса журнала
-└── obj/                       # Промежуточные объектные файлы
-build/                         # Исполняемые файлы и библиотеки
+├── Dockerfile						# Сборщик контейнера
+├── Doxyfile						# Файл для создания документации
+├── LoggingMessages.AppImage		# Готовый исполняемый файл приложения
+├── Makefile						# Сборщик файлов с кодом
+├── bin
+│   ├── app
+│   │   ├── headers
+│   │   │   └── main.hpp			# Заголовки приложения
+│   │   └── sources
+│   │       └── main.cpp			# Консольное приложение
+│   ├── lib
+│   │   ├── headers
+│   │   │   ├── defines.hpp			# Определения уровней важности
+│   │   │   ├── loggingMessages.hpp # Класс журнала
+│   │   │   └── message.hpp			# Класс сообщения
+│   │   └── sources
+│   │       ├── loggingMessages.cpp # Реализация класса журнала
+│   │       └── message.cpp			# Реализация класса сообщения
+│   ├── obj							# Файлы компиляции
+│   └── tests
+│       ├── headers
+│       │   └── main_tests.hpp		# Заголовки тестов
+│       └── sources
+│           ├── loggingMessages_tests.cpp # Тесты класса журнала
+│           └── messege_tests.cpp	# Тесты класса журнала
+└── build							# Исполняемые файлы и библиотеки
 
 ```
