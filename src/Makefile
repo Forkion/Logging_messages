@@ -66,6 +66,7 @@ gcov_report: $(TESTS_CPP) $(LIB_CPP)
 	@genhtml -o $(GCOV)coverage $(GCOV)test.info --ignore-errors empty 2>/dev/null || true
 	@echo "Coverage report: $(GCOV)coverage/index.html"
 	@rm -rf *.gcda *.gcno *.gcov $(GCOV)*.gcda $(GCOV)*.gcno $(GCOV)*.gcov
+	@rm test_roundtrip.txt
 
 dvi:
 	doxygen Doxyfile
@@ -74,8 +75,8 @@ dvi:
 dist:
 	@mkdir -p dist
 	@tar -czvf dist/Logging_messages.tar.gz \
-		Doxyfile  Makefile  bin/ \
-		--transform 's,^,Logging_messages/,'
+		Doxyfile Dockerfile Makefile ../REAMDE.md bin/ \
+		--transform 's,^,Logging_messages/src/,'
 	@echo "Distribution package created: dist/BrickGame.tar.gz"
 
 clang:
