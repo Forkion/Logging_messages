@@ -75,7 +75,7 @@ dvi:
 dist:
 	@mkdir -p dist
 	@tar -czvf dist/Logging_messages.tar.gz \
-		Doxyfile Dockerfile Makefile ../REAMDE.md bin/ \
+		Doxyfile Dockerfile Makefile ../README.md bin/ \
 		--transform 's,^,Logging_messages/src/,'
 	@echo "Distribution package created: dist/BrickGame.tar.gz"
 
