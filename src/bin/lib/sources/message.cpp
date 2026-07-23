@@ -64,8 +64,7 @@ void message::setTime(tm* local_time) {
 
 void message::setTime(std::chrono::system_clock::time_point new_time) {
   using namespace std::chrono;
-  time_t new_time_t =
-      duration_cast<seconds>(new_time.time_since_epoch()).count();
+  time_t new_time_t = system_clock::to_time_t(new_time);
   std::tm local_time = {};
   localtime_r(&new_time_t, &local_time);
   setTime(&local_time);

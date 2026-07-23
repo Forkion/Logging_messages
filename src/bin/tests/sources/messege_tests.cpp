@@ -15,8 +15,7 @@ TEST(my_class_message, constructors_operators) {
 
   using namespace chrono;
   auto new_time = system_clock::now();
-  time_t new_time_t =
-      duration_cast<seconds>(new_time.time_since_epoch()).count();
+  time_t new_time_t = system_clock::to_time_t(new_time);
   tm local_time = {};
   localtime_r(&new_time_t, &local_time);
   stringstream ss;
@@ -52,8 +51,7 @@ TEST(my_class_message, setTime_getTimeString) {
   message mes("test text1", low);
   using namespace chrono;
   auto new_time = system_clock::now();
-  time_t new_time_t =
-      duration_cast<seconds>(new_time.time_since_epoch()).count();
+  time_t new_time_t = system_clock::to_time_t(new_time);
   tm local_time = {};
   localtime_r(&new_time_t, &local_time);
   stringstream ss;
@@ -69,8 +67,7 @@ TEST(my_class_message, setTime_getTimeTM) {
   message mes("test text1", low);
   using namespace chrono;
   auto new_time = system_clock::now();
-  time_t new_time_t =
-      duration_cast<seconds>(new_time.time_since_epoch()).count();
+  time_t new_time_t = system_clock::to_time_t(new_time);
   tm local_time = {};
   localtime_r(&new_time_t, &local_time);
   stringstream ss;
@@ -92,8 +89,7 @@ TEST(my_class_message, setTime_getTimeChrono) {
   message mes("test text1", low);
   using namespace chrono;
   auto new_time = system_clock::now();
-  time_t new_time_t =
-      duration_cast<seconds>(new_time.time_since_epoch()).count();
+  time_t new_time_t = system_clock::to_time_t(new_time);
   tm local_time = {};
   localtime_r(&new_time_t, &local_time);
   stringstream ss;
@@ -110,8 +106,7 @@ TEST(my_class_message, setTime_getTimeChrono) {
 
   auto actual_seconds =
       duration_cast<seconds>(actual_chrono.time_since_epoch()).count();
-  auto expected_seconds =
-      duration_cast<seconds>(new_time.time_since_epoch()).count();
+  auto expected_seconds = system_clock::to_time_t(new_time);
   EXPECT_EQ(actual_seconds, expected_seconds);
 }
 

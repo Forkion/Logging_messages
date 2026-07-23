@@ -123,8 +123,12 @@ void input_option(int& option) {
   string input;
   getline(cin, input);
 
-  stringstream ss(input);
-  ss >> option;
+	if (!input.empty()) {
+	stringstream ss(input);
+		if (!(ss >> option)) {
+			option = 0;
+		}
+	}
 }
 
 void check_message(loggingMessages& mes) {
@@ -167,7 +171,7 @@ void input_message(loggingMessages& mes) {
            << imp << "): " << endl;
       set_imp(imp);
       thread writer([&mes, input_1, imp]() { mes.push_back(input_1, imp); });
-      writer.join();
+      writer.detach();
 
       cout << "Сообщение добавлено в журнал (уровень важности: " << imp << ")"
            << endl;
@@ -229,7 +233,7 @@ void input_change_message(loggingMessages& mes) {
         mes[index.value()].setText(input_3);
         mes[index.value()].setImp(imp);
       });
-      writer.join();
+      writer.detach();
 
       cout << "Сообщение в журнале изменено (уровень важности: " << imp << ")"
            << endl;
@@ -252,22 +256,22 @@ void input_delete_message(loggingMessages& mes) {
   if (index == nullopt) return;
 
   thread writer([&mes, index]() { mes.erase(index.value()); });
-  writer.join();
+  writer.detach();
 }
 
 void menu_loop(loggingMessages& mes) {
   bool status = true;
   for (int option = 0; status; option = 0) {
     cout << "Введите цифру выбора действия:" << endl;
-    cout << "1 - посмотреть количество записей в журнале" << endl;
-    cout << "2 - посмотреть запись в журнале по номеру записи" << endl;
-    cout << "3 - добавить запись в журнал" << endl;
-    cout << "4 - изменить уровень доступности по умолчанию (минимальное "
+    cout << "1 - Посмотреть количество записей в журнале" << endl;
+    cout << "2 - Посмотреть запись в журнале по номеру записи" << endl;
+    cout << "3 - Добавить запись в журнал" << endl;
+    cout << "4 - Изменить уровень доступности по умолчанию (минимальное "
             "значение: 1, максимальное значение: 3)"
          << endl;
-    cout << "5 - изменить запись по индексу" << endl;
-    cout << "6 - удалить запись по индексу" << endl;
-    cout << "7 - завершение работы" << endl;
+    cout << "5 - Изменить запись по индексу" << endl;
+    cout << "6 - Удалить запись по индексу" << endl;
+    cout << "7 - Завершение работы" << endl;
 
     input_option(option);
 
