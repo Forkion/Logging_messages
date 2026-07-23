@@ -2,11 +2,11 @@
 #define LOGGING_MESSEGES
 
 #include <gtest/gtest.h>
-#include "../../lib/headers/loggingMessages.hpp"
+using namespace std;
 
-int main(int argc, char* argv[]){
-	testing::InitGoogleTest(&argc, argv);
-	return RUN_ALL_TESTS();
-}
+// int main(int argc, char* argv[]){
+// 	testing::InitGoogleTest(&argc, argv);
+// 	return RUN_ALL_TESTS();
+// }
 
 #endif  // LOGGING_MESSEGES
